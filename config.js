@@ -21,5 +21,5 @@ window.CAMPANHA = {
 
   // URL do Web App do Google Apps Script (veja o README).
   // Enquanto estiver vazia, o site mostra dados de exemplo e não salva nada.
-  apiUrl: ""
+  apiUrl: "https://script.google.com/macros/s/AKfycbyq0eE1z6DKi0wwOjy2XQPEF85cX3_wBbgnyrX9S4kXrrFNJoSHkA-b093BgJxCnY7F/exec"
 };
