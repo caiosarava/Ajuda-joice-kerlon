@@ -6,9 +6,9 @@ window.CAMPANHA = {
 
   pix: {
     tipo: "CPF",
-    chave: "",          // só números, ex: "12345678900"  (PREENCHER)
-    titular: "",        // nome completo do titular       (PREENCHER)
-    banco: "",          // ex: "Nubank"                    (PREENCHER)
+    chave: "52628210819",
+    titular: "Kerlon Rodrigo",
+    banco: "PagBank",
     cidade: ""          // cidade do titular, ex: "Curitiba" (usada no QR Code)
   },
 
