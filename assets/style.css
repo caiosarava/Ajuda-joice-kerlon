@@ -141,3 +141,12 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 30p
 
 .story p { margin: 0 0 12px; }
 .story p:last-child { margin-bottom: 0; }
+
+.story .photo { margin: 4px 0 18px; text-align: center; }
+.story .photo img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: 12px; }
+.story .photo figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+@media (min-width: 760px) {
+  .story::after { content: ""; display: block; clear: both; }
+  .story .photo { float: right; clear: right; width: 42%; margin: 0 0 16px 26px; }
+  .story .photo img { max-width: none; }
+}
