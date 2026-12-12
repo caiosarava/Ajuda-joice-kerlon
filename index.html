@@ -84,7 +84,7 @@
 
     <section class="card" id="bloco-whats" hidden style="text-align:center">
       <h2>Dúvidas?</h2>
-      <p>Fale com a organização da campanha.</p>
+      <p id="contato-texto">Fale com a organização da campanha.</p>
       <a class="btn secondary" id="link-whats" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </section>
   </main>
@@ -122,7 +122,13 @@
 
       // WhatsApp
       const w = linkWhats("Olá! Tenho uma dúvida sobre a campanha para Joice e Kerlon.");
-      if (w) { document.getElementById("link-whats").href = w; document.getElementById("bloco-whats").hidden = false; }
+      if (w) {
+        document.getElementById("link-whats").href = w;
+        document.getElementById("bloco-whats").hidden = false;
+        if (C.contatoNome) document.getElementById("contato-texto").textContent =
+          "Fale com " + C.contatoNome + ", da organização da campanha: " +
+          C.whatsapp.replace(/\D/g, "").replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3") + ".";
+      }
 
       // Meta
       function mostrarMeta(meta, arrecadado) {

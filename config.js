@@ -13,7 +13,8 @@ window.CAMPANHA = {
   },
 
   // WhatsApp da organização, com DDI+DDD, só números. Ex: "5541999998888"
-  whatsapp: "",
+  whatsapp: "5516988341209",
+  contatoNome: "Maricelia Santos Silva",
 
   // Meta em dinheiro. O valor arrecadado é atualizado na aba "Config" da planilha.
   meta: 100000,
