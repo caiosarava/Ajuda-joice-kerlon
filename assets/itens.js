@@ -20,6 +20,13 @@
     return g;
   }
 
+  function imagem(i) {
+    const src = Fotos.fotoDoItem(i.item);
+    return src
+      ? `<div class="thumb"><img src="${src}" alt="" loading="lazy" width="400" height="300"></div>`
+      : `<div class="thumb emoji" aria-hidden="true">${Fotos.emojiDaCategoria(i.categoria)}</div>`;
+  }
+
   function cartao(i) {
     const f = faltam(i);
     const pct = i.quantidade ? Math.round(i.doados / i.quantidade * 100) : 0;
@@ -28,11 +35,11 @@
       const qtd = i.quantidade > 1
         ? `<div class="qty">Faltam <strong>${f}</strong> de ${i.quantidade}</div><div class="mini-bar"><div style="width:${pct}%"></div></div>`
         : "";
-      return `<div class="item"><h3>${esc(i.item)}</h3>${obs}${qtd}
+      return `<div class="item">${imagem(i)}<h3>${esc(i.item)}</h3>${obs}${qtd}
         <button class="btn small" data-id="${esc(i.id)}">Quero doar</button></div>`;
     }
     const completo = f === 0;
-    return `<div class="item ${completo ? "done" : ""}">
+    return `<div class="item ${completo ? "done" : ""}">${imagem(i)}
       <span class="badge">${completo ? "✓ Doado" : `${i.doados} de ${i.quantidade} doados`}</span>
       <h3>${esc(i.item)}</h3>${obs}</div>`;
   }
@@ -137,6 +144,10 @@
       btn.disabled = false; btn.textContent = "Confirmar doação";
     }
   });
+
+  // Créditos das fotos
+  document.getElementById("creditos").innerHTML = Fotos.CREDITOS.map(c =>
+    `<li><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.titulo)}</a> · ${esc(c.autor || "autor desconhecido")} · ${esc(c.licenca)}</li>`).join("");
 
   carregar();
 })();

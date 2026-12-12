@@ -45,3 +45,7 @@ Se você alterar o código do script depois, use **Implantar > Gerenciar implant
 - `apiUrl`: URL do passo 2
 
 Enquanto `apiUrl` estiver vazio, a lista mostra itens de exemplo e nada é salvo.
+
+## Fotos dos itens
+
+As fotos da lista são ilustrativas, tiradas do Wikimedia Commons (`assets/img/itens/`). O site escolhe a foto pelo nome do item, por exemplo "Toalha de banho" usa `toalha-banho.jpg`; as regras ficam em `assets/fotos.js`. Um item novo cujo nome não combine com nenhuma foto aparece com um ícone da categoria. Os créditos das fotos aparecem no fim da página de itens.
