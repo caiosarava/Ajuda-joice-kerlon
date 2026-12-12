@@ -132,11 +132,12 @@
 
       // Meta
       function mostrarMeta(meta, arrecadado) {
-        const pct = meta > 0 ? Math.min(100, Math.round(arrecadado / meta * 100)) : 0;
+        const pct = meta > 0 ? Math.min(100, arrecadado / meta * 100) : 0;
+        const pctTexto = (pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)).toString().replace(".", ",");
         document.getElementById("meta").textContent = reais(meta);
         document.getElementById("arrecadado").textContent = reais(arrecadado);
-        document.getElementById("pct").textContent = pct + "% da meta";
-        requestAnimationFrame(() => document.getElementById("barra").style.width = pct + "%");
+        document.getElementById("pct").textContent = pctTexto + "% da meta";
+        requestAnimationFrame(() => document.getElementById("barra").style.width = (pct > 0 ? Math.max(pct, 1.5) : 0) + "%");
       }
       mostrarMeta(C.meta, 0);
       carregarDados().then(d => mostrarMeta(Number(d.meta) || C.meta, Number(d.arrecadado) || 0)).catch(() => {});
