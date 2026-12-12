@@ -9,7 +9,7 @@ window.CAMPANHA = {
     chave: "52628210819",
     titular: "Kerlon Rodrigo",
     banco: "PagBank",
-    cidade: ""          // cidade do titular, ex: "Curitiba" (usada no QR Code)
+    cidade: "Sao Carlos"
   },
 
   // WhatsApp da organização, com DDI+DDD, só números. Ex: "5541999998888"
