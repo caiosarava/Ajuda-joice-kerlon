@@ -24,7 +24,7 @@
     const src = Fotos.fotoDoItem(i.item);
     return src
       ? `<div class="thumb"><img src="${src}" alt="" loading="lazy" width="400" height="300"></div>`
-      : `<div class="thumb emoji" aria-hidden="true">${Fotos.emojiDaCategoria(i.categoria)}</div>`;
+      : `<div class="thumb emoji" aria-hidden="true">${Fotos.emojiDaCategoria(i.categoria, i.item)}</div>`;
   }
 
   function cartao(i) {

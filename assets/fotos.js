@@ -220,13 +220,18 @@
   "autor": "Jeffrey M. Vinocur"
  }
 ];
-  const EMOJI = { "Móveis": "🛋️", "Eletrodomésticos": "🔌", "Cozinha": "🍳", "Cama e banho": "🛏️", "Limpeza e casa": "🧹" };
+  const EMOJI = { "Móveis": "🛋️", "Eletrodomésticos": "🔌", "Cozinha": "🍳", "Cama e banho": "🛏️", "Limpeza e casa": "🧹", "Crianças": "🧸" };
+  const EMOJI_ITEM = [["brinquedo", "🧸"], ["calcado", "👟"], ["sapato", "👟"], ["roupa", "👗"], ["fralda", "🍼"]];
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function fotoDoItem(nome) {
     const n = norm(nome);
     for (const [arquivo, palavras] of REGRAS) if (palavras.some(p => n.includes(p))) return "assets/img/itens/" + arquivo + ".jpg";
     return "";
   }
-  function emojiDaCategoria(cat) { return EMOJI[cat] || "🎁"; }
+  function emojiDaCategoria(cat, nome) {
+    const n = norm(nome);
+    for (const [p, e] of EMOJI_ITEM) if (n.includes(p)) return e;
+    return EMOJI[cat] || "🎁";
+  }
   window.Fotos = { fotoDoItem, emojiDaCategoria, CREDITOS };
 })();
