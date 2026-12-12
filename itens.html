@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista de itens · Ajude Joice e Kerlon</title>
+  <meta name="description" content="Escolha um móvel ou item de enxoval para doar para Joice e Kerlon.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Ajude <span>Joice e Kerlon</span></a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="itens.html" class="active">Lista de itens</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Lista de móveis e enxoval</h1>
+      <p>Escolha um item que ainda falta e clique em “Quero doar”. Itens usados em bom estado são muito bem-vindos. Depois combinamos a entrega pelo WhatsApp.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-aba="faltam">Ainda faltam <span class="count" id="c-faltam">·</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-aba="doados">Já doados <span class="count" id="c-doados">·</span></button>
+    </div>
+
+    <div id="aviso"></div>
+    <div id="lista"><div class="loading">Carregando itens…</div></div>
+
+    <p style="text-align:center;margin-top:32px"><a href="index.html#pix">Prefere doar em dinheiro? Veja o Pix →</a></p>
+  </main>
+
+  <footer>Obrigado por ajudar Joice e Kerlon a recomeçar 💚</footer>
+
+  <!-- Caixa de doação -->
+  <dialog id="modal">
+    <form class="modal" id="form" novalidate>
+      <div id="form-corpo">
+        <h2>Quero doar</h2>
+        <p class="sub" id="m-item"></p>
+
+        <div class="field" id="campo-qtd">
+          <label for="f-qtd">Quantidade</label>
+          <select id="f-qtd" name="quantidade"></select>
+        </div>
+        <div class="field">
+          <label for="f-nome">Seu nome</label>
+          <input id="f-nome" name="nome" required autocomplete="name" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="f-whats">WhatsApp</label>
+          <input id="f-whats" name="whatsapp" type="tel" required autocomplete="tel" placeholder="(00) 00000-0000" maxlength="20">
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" required autocomplete="email" maxlength="120">
+        </div>
+        <div class="field">
+          <label>O item é</label>
+          <div class="radio-row">
+            <label><input type="radio" name="condicao" value="Novo" required> Novo</label>
+            <label><input type="radio" name="condicao" value="Usado"> Usado</label>
+          </div>
+        </div>
+        <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="form-msg error" id="f-erro" hidden></div>
+        <div class="actions">
+          <button type="button" class="btn secondary" id="btn-cancelar">Cancelar</button>
+          <button type="submit" class="btn" id="btn-enviar">Confirmar doação</button>
+        </div>
+      </div>
+
+      <div class="success" id="form-ok" hidden>
+        <div class="big">💚</div>
+        <h2>Muito obrigado!</h2>
+        <p>O item ficou reservado para você. Vamos entrar em contato pelo WhatsApp para combinar a entrega.</p>
+        <button type="button" class="btn" id="btn-fechar">Fechar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/itens.js"></script>
+</body>
+</html>

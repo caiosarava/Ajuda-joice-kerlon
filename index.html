@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajude Joice e Kerlon a recomeçar</title>
+  <meta name="description" content="Joice e Kerlon perderam tudo em um incêndio. Ajude com Pix ou doando móveis e itens de enxoval.">
+  <meta property="og:title" content="Ajude Joice e Kerlon a recomeçar">
+  <meta property="og:description" content="Eles perderam tudo em um incêndio. Doe via Pix ou escolha um item da lista.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Ajude <span>Joice e Kerlon</span></a>
+      <nav class="nav">
+        <a href="index.html" class="active">Início</a>
+        <a href="itens.html">Lista de itens</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Vamos ajudar Joice e Kerlon a recomeçar</h1>
+      <p>Um incêndio levou a casa e tudo o que havia dentro. Eles estão bem, mas precisam reconstruir o lar do zero. Você pode ajudar com qualquer valor pelo Pix ou doando um móvel ou item de enxoval da nossa lista.</p>
+    </div>
+
+    <!-- PIX EM DESTAQUE -->
+    <section class="card pix" id="pix">
+      <div>
+        <div class="label">Doe via Pix · Chave CPF</div>
+        <div class="key" id="pix-chave">—</div>
+        <p class="holder" id="pix-titular"></p>
+        <div class="btn-row">
+          <button class="btn" id="btn-copiar-chave">Copiar chave Pix</button>
+          <button class="btn secondary" id="btn-copiar-cola">Copiar Pix copia e cola</button>
+        </div>
+      </div>
+      <div class="qr-box">
+        <div class="qr" id="pix-qr"></div>
+        <div class="qr-note">Aponte a câmera do app do banco</div>
+      </div>
+    </section>
+
+    <!-- META -->
+    <section class="card goal">
+      <h2>Meta da campanha</h2>
+      <div class="nums">
+        <div><span class="raised" id="arrecadado">R$ 0</span> <span class="of">arrecadados</span></div>
+        <div class="of">de <strong id="meta">R$ 100.000</strong></div>
+      </div>
+      <div class="bar"><div id="barra"></div></div>
+      <small id="pct">0% da meta</small>
+    </section>
+
+    <!-- COMO AJUDAR -->
+    <section>
+      <h2>Outras formas de ajudar</h2>
+      <div class="steps">
+        <div class="card step"><b>1</b><h3>Escolha um item</h3><p>Veja o que ainda falta na lista de móveis e enxoval. Pode ser novo ou usado, em bom estado.</p></div>
+        <div class="card step"><b>2</b><h3>Deixe seu contato</h3><p>Clique em “Quero doar” e informe nome, WhatsApp e e-mail. O item fica reservado para você.</p></div>
+        <div class="card step"><b>3</b><h3>Combinamos a entrega</h3><p>Entramos em contato pelo WhatsApp para combinar como o item chega até eles.</p></div>
+      </div>
+      <p style="text-align:center;margin-top:20px"><a class="btn" href="itens.html">Ver lista de itens</a></p>
+    </section>
+
+    <section class="card" id="bloco-whats" hidden style="text-align:center">
+      <h2>Dúvidas?</h2>
+      <p>Fale com a organização da campanha.</p>
+      <a class="btn secondary" id="link-whats" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>Compartilhe esta página com quem puder ajudar. Obrigado! 💚</footer>
+
+  <script src="config.js"></script>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script src="assets/common.js"></script>
+  <script>
+    (function () {
+      const { C, pixPayload, formatarCPF, reais, copiar, linkWhats, carregarDados } = App;
+
+      // Pix
+      const payload = pixPayload();
+      const chaveFmt = C.pix.chave ? formatarCPF(C.pix.chave) : "Chave em breve";
+      document.getElementById("pix-chave").textContent = chaveFmt;
+      document.getElementById("pix-titular").textContent =
+        [C.pix.titular, C.pix.banco].filter(Boolean).join(" · ") || "Os dados do titular serão informados em breve.";
+
+      const qrBox = document.getElementById("pix-qr");
+      if (payload) {
+        const qr = qrcode(0, "M");
+        qr.addData(payload);
+        qr.make();
+        qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      } else {
+        qrBox.innerHTML = '<span style="color:#999;font-size:.85rem;text-align:center">QR Code aparece quando a chave for configurada</span>';
+      }
+
+      document.getElementById("btn-copiar-chave").onclick = () =>
+        C.pix.chave ? copiar(C.pix.chave.replace(/\D/g, ""), "Chave Pix copiada!") : App.toast("Chave ainda não configurada");
+      document.getElementById("btn-copiar-cola").onclick = () =>
+        payload ? copiar(payload, "Pix copia e cola copiado!") : App.toast("Chave ainda não configurada");
+
+      // WhatsApp
+      const w = linkWhats("Olá! Tenho uma dúvida sobre a campanha para Joice e Kerlon.");
+      if (w) { document.getElementById("link-whats").href = w; document.getElementById("bloco-whats").hidden = false; }
+
+      // Meta
+      function mostrarMeta(meta, arrecadado) {
+        const pct = meta > 0 ? Math.min(100, Math.round(arrecadado / meta * 100)) : 0;
+        document.getElementById("meta").textContent = reais(meta);
+        document.getElementById("arrecadado").textContent = reais(arrecadado);
+        document.getElementById("pct").textContent = pct + "% da meta";
+        requestAnimationFrame(() => document.getElementById("barra").style.width = pct + "%");
+      }
+      mostrarMeta(C.meta, 0);
+      carregarDados().then(d => mostrarMeta(Number(d.meta) || C.meta, Number(d.arrecadado) || 0)).catch(() => {});
+    })();
+  </script>
+</body>
+</html>
