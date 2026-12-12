@@ -170,3 +170,8 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 30p
   .item > :last-child { margin-bottom: 12px; }
   .item .btn, .item .badge { justify-self: start; }
 }
+
+/* Endereço de entrega */
+.endereco h2 { font-size: 1.2rem; }
+.endereco .sub { color: var(--muted); margin: 0 0 12px; }
+.endereco address { font-style: normal; background: var(--primary-soft); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; line-height: 1.6; }

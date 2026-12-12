@@ -82,6 +82,8 @@
       <p style="text-align:center;margin-top:20px"><a class="btn" href="itens.html">Ver lista de itens</a></p>
     </section>
 
+    <section class="card endereco" id="endereco" hidden></section>
+
     <section class="card" id="bloco-whats" hidden style="text-align:center">
       <h2>Dúvidas?</h2>
       <p id="contato-texto">Fale com a organização da campanha.</p>
@@ -119,6 +121,8 @@
         C.pix.chave ? copiar(C.pix.chave.replace(/\D/g, ""), "Chave Pix copiada!") : App.toast("Chave ainda não configurada");
       document.getElementById("btn-copiar-cola").onclick = () =>
         payload ? copiar(payload, "Pix copia e cola copiado!") : App.toast("Chave ainda não configurada");
+
+      App.montarEndereco(document.getElementById("endereco"));
 
       // WhatsApp
       const w = linkWhats("Olá! Tenho uma dúvida sobre a campanha para Joice e Kerlon.");

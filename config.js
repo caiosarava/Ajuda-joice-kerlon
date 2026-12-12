@@ -16,6 +16,15 @@ window.CAMPANHA = {
   whatsapp: "5516988341209",
   contatoNome: "Maricelia Santos Silva",
 
+  // Endereço para quem quiser comprar e mandar entregar direto
+  entrega: {
+    destinatario: "Joice Silva Jordão",
+    rua: "Avenida Papa Paulo VI, 1051",
+    bairro: "Cruzeiro do Sul",
+    cidade: "São Carlos/SP",
+    cep: "13572-140"
+  },
+
   // Meta em dinheiro. O valor arrecadado é atualizado na aba "Config" da planilha.
   meta: 100000,
 

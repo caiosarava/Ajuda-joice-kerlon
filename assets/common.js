@@ -112,5 +112,28 @@
     return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  window.App = { C, carregarDados, enviarDoacao, pixPayload, formatarCPF, reais, copiar, toast, linkWhats, esc };
+  /* ---------- Endereço de entrega ---------- */
+  function enderecoTexto() {
+    const e = C.entrega;
+    if (!e) return "";
+    return `${e.destinatario}\n${e.rua} – ${e.bairro}\n${e.cidade} – CEP ${e.cep}`;
+  }
+  function montarEndereco(el) {
+    const e = C.entrega;
+    if (!el || !e) return;
+    el.innerHTML = `
+      <h2>Quer comprar e mandar entregar?</h2>
+      <p class="sub">Se preferir comprar um item em uma loja ou pela internet, pode enviar direto para:</p>
+      <address>
+        <strong>${esc(e.destinatario)}</strong><br>
+        ${esc(e.rua)} – ${esc(e.bairro)}<br>
+        ${esc(e.cidade)} – CEP ${esc(e.cep)}
+      </address>
+      <p class="sub">Antes de comprar, clique em “Quero doar” no item para reservá-lo e evitar doações repetidas.</p>
+      <button class="btn secondary small" type="button">Copiar endereço</button>`;
+    el.querySelector("button").onclick = () => copiar(enderecoTexto(), "Endereço copiado!");
+    el.hidden = false;
+  }
+
+  window.App = { C, montarEndereco, carregarDados, enviarDoacao, pixPayload, formatarCPF, reais, copiar, toast, linkWhats, esc };
 })();

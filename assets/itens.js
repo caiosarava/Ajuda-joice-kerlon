@@ -145,6 +145,8 @@
     }
   });
 
+  App.montarEndereco(document.getElementById("endereco"));
+
   // Créditos das fotos
   document.getElementById("creditos").innerHTML = Fotos.CREDITOS.map(c =>
     `<li><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.titulo)}</a> · ${esc(c.autor || "autor desconhecido")} · ${esc(c.licenca)}</li>`).join("");
