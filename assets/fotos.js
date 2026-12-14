@@ -1,6 +1,6 @@
 /* Fotos ilustrativas dos itens (Wikimedia Commons) — escolhidas pelo nome do item */
 (function () {
-  const REGRAS = [["toalha-mesa", ["toalha de mesa"]], ["toalha-rosto", ["toalha de rosto", "toalha de mao"]], ["toalha-banho", ["toalha"]], ["pano-prato", ["pano de prato", "panos de prato"]], ["tapete-banheiro", ["tapete"]], ["lencol", ["lencol", "lencois", "jogo de cama"]], ["travesseiro", ["travesseiro"]], ["cobertor", ["cobertor", "edredom", "manta"]], ["cama-solteiro", ["solteiro"]], ["cama-casal", ["cama"]], ["colchao", ["colchao"]], ["armario-cozinha", ["armario de cozinha", "armario"]], ["guarda-roupa", ["guarda-roupa", "guarda roupa"]], ["criado-mudo", ["criado", "cabeceira"]], ["rack", ["rack", "estante", "tv"]], ["mesa", ["mesa", "cadeira"]], ["sofa", ["sofa"]], ["geladeira", ["geladeira", "refrigerador"]], ["micro-ondas", ["micro-ondas", "microondas"]], ["fogao", ["fogao", "cooktop"]], ["maquina-lavar", ["maquina de lavar", "lavadora", "tanquinho"]], ["liquidificador", ["liquidificador"]], ["ferro", ["ferro de passar", "ferro"]], ["panelas", ["panela"]], ["talheres", ["talher"]], ["facas", ["faca"]], ["pratos", ["prato"]], ["copos", ["copo"]], ["potes", ["pote", "vasilha"]], ["varal", ["varal"]], ["cortina", ["cortina"]]];
+  const REGRAS = [["", ["armario de banheiro", "cabide"]], ["toalha-mesa", ["toalha de mesa"]], ["toalha-rosto", ["toalha de rosto", "toalha de mao"]], ["toalha-banho", ["toalha"]], ["pano-prato", ["pano de prato", "panos de prato"]], ["tapete-banheiro", ["tapete"]], ["lencol", ["lencol", "lencois", "jogo de cama"]], ["travesseiro", ["travesseiro"]], ["cobertor", ["cobertor", "edredom", "manta"]], ["cama-solteiro", ["solteiro"]], ["cama-casal", ["cama"]], ["colchao", ["colchao"]], ["armario-cozinha", ["armario de cozinha", "armario"]], ["guarda-roupa", ["guarda-roupa", "guarda roupa"]], ["criado-mudo", ["criado", "cabeceira"]], ["rack", ["rack", "estante", "tv"]], ["mesa", ["mesa", "cadeira"]], ["sofa", ["sofa"]], ["geladeira", ["geladeira", "refrigerador"]], ["micro-ondas", ["micro-ondas", "microondas"]], ["fogao", ["fogao", "cooktop"]], ["maquina-lavar", ["maquina de lavar", "lavadora", "tanquinho"]], ["liquidificador", ["liquidificador"]], ["ferro", ["ferro de passar", "ferro"]], ["panelas", ["panela"]], ["talheres", ["talher"]], ["facas", ["faca"]], ["pratos", ["prato"]], ["copos", ["copo"]], ["potes", ["pote", "vasilha"]], ["varal", ["varal"]], ["cortina", ["cortina"]]];
   const CREDITOS = [
  {
   "arquivo": "cama-casal",
@@ -221,11 +221,11 @@
  }
 ];
   const EMOJI = { "Móveis": "🛋️", "Eletrodomésticos": "🔌", "Cozinha": "🍳", "Cama e banho": "🛏️", "Limpeza e casa": "🧹", "Crianças": "🧸" };
-  const EMOJI_ITEM = [["brinquedo", "🧸"], ["calcado", "👟"], ["sapato", "👟"], ["roupa", "👗"], ["fralda", "🍼"]];
+  const EMOJI_ITEM = [["brinquedo", "🧸"], ["calcado", "👟"], ["sapato", "👟"], ["roupa", "👗"], ["fralda", "🍼"], ["banheiro", "🚿"], ["cabide", "👔"]];
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function fotoDoItem(nome) {
     const n = norm(nome);
-    for (const [arquivo, palavras] of REGRAS) if (palavras.some(p => n.includes(p))) return "assets/img/itens/" + arquivo + ".jpg";
+    for (const [arquivo, palavras] of REGRAS) if (palavras.some(p => n.includes(p))) return arquivo ? "assets/img/itens/" + arquivo + ".jpg" : "";
     return "";
   }
   function emojiDaCategoria(cat, nome) {
