@@ -1,6 +1,6 @@
 /* Fotos ilustrativas dos itens (Wikimedia Commons) — escolhidas pelo nome do item */
 (function () {
-  const REGRAS = [["", ["armario de banheiro", "cabide"]], ["toalha-mesa", ["toalha de mesa"]], ["toalha-rosto", ["toalha de rosto", "toalha de mao"]], ["toalha-banho", ["toalha"]], ["pano-prato", ["pano de prato", "panos de prato"]], ["tapete-banheiro", ["tapete"]], ["lencol", ["lencol", "lencois", "jogo de cama"]], ["travesseiro", ["travesseiro"]], ["cobertor", ["cobertor", "edredom", "manta"]], ["cama-solteiro", ["solteiro"]], ["cama-casal", ["cama"]], ["colchao", ["colchao"]], ["armario-cozinha", ["armario de cozinha", "armario"]], ["guarda-roupa", ["guarda-roupa", "guarda roupa"]], ["criado-mudo", ["criado", "cabeceira"]], ["rack", ["rack", "estante", "tv"]], ["mesa", ["mesa", "cadeira"]], ["sofa", ["sofa"]], ["geladeira", ["geladeira", "refrigerador"]], ["micro-ondas", ["micro-ondas", "microondas"]], ["fogao", ["fogao", "cooktop"]], ["maquina-lavar", ["maquina de lavar", "lavadora", "tanquinho"]], ["liquidificador", ["liquidificador"]], ["ferro", ["ferro de passar", "ferro"]], ["panelas", ["panela"]], ["talheres", ["talher"]], ["facas", ["faca"]], ["pratos", ["prato"]], ["copos", ["copo"]], ["potes", ["pote", "vasilha"]], ["varal", ["varal"]], ["cortina", ["cortina"]]];
+  const REGRAS = [["", ["armario de banheiro", "cabide", "mesa para computador", "estante de livro", "cesto", "banheira", "mantinha"]], ["toalha-mesa", ["toalha de mesa"]], ["toalha-rosto", ["toalha de rosto", "toalha de mao"]], ["toalha-banho", ["toalha"]], ["pano-prato", ["pano de prato", "panos de prato"]], ["tapete-banheiro", ["tapete"]], ["guarda-roupa", ["guarda-roupa", "guarda roupa"]], ["colchao", ["colchao de solteiro"]], ["lencol", ["lencol", "lencois", "jogo de cama"]], ["travesseiro", ["travesseiro"]], ["cobertor", ["cobertor", "coberta", "edredom", "manta"]], ["cama-solteiro", ["cama de solteiro"]], ["cama-casal", ["cama"]], ["colchao", ["colchao"]], ["armario-cozinha", ["armario de cozinha", "armario"]], ["criado-mudo", ["criado", "cabeceira"]], ["rack", ["rack", "estante para tv"]], ["mesa", ["mesa e cadeiras", "mesa com cadeiras"]], ["sofa", ["sofa"]], ["geladeira", ["geladeira", "refrigerador"]], ["micro-ondas", ["micro-ondas", "microondas"]], ["fogao", ["fogao", "cooktop"]], ["maquina-lavar", ["maquina de lavar", "lavadora", "tanquinho"]], ["liquidificador", ["liquidificador"]], ["ferro", ["ferro de passar"]], ["panelas", ["panela"]], ["talheres", ["talher"]], ["facas", ["faca"]], ["pratos", ["prato"]], ["copos", ["copo"]], ["potes", ["pote", "vasilha"]], ["varal", ["varal"]], ["cortina", ["cortina"]]];
   const CREDITOS = [
  {
   "arquivo": "cama-casal",
@@ -220,8 +220,8 @@
   "autor": "Jeffrey M. Vinocur"
  }
 ];
-  const EMOJI = { "Móveis": "🛋️", "Eletrodomésticos": "🔌", "Cozinha": "🍳", "Cama e banho": "🛏️", "Limpeza e casa": "🧹", "Crianças": "🧸" };
-  const EMOJI_ITEM = [["brinquedo", "🧸"], ["calcado", "👟"], ["sapato", "👟"], ["roupa", "👗"], ["fralda", "🍼"], ["banheiro", "🚿"], ["cabide", "👔"]];
+  const EMOJI = {"Móveis": "🛋️", "Eletrodomésticos": "🔌", "Itens da casa": "🏠", "Cozinha": "🍳", "Cama e banho": "🛏️", "Limpeza e casa": "🧹", "Crianças": "🧸", "Brinquedos": "🧸", "Trabalho da Joice": "📚", "Ferramentas do Kerlon": "🔨", "Veículos": "⛑️", "Roupas da Joice": "👚", "Roupas do Kerlon": "👕"};
+  const EMOJI_ITEM = [["cesto de lixo", "🗑️"], ["cesto de roupa", "🧺"], ["brinquedo", "🧸"], ["bicicleta", "🚲"], ["capacete", "⛑️"], ["tenis", "👟"], ["chinelo", "🩴"], ["sandalia", "👡"], ["bota", "👢"], ["calcado", "👟"], ["sapato", "👟"], ["meia", "🧦"], ["body", "👶"], ["bodies", "👶"], ["casaco", "🧥"], ["vestido", "👗"], ["camiseta", "👕"], ["short", "🩳"], ["calcinha", "🩲"], ["calca", "👖"], ["blusa", "👚"], ["roupa", "👗"], ["fralda", "🍼"], ["botijao", "🔥"], ["air fryer", "🍟"], ["ventilador", "🌀"], ["chuveiro", "🚿"], ["tv", "📺"], ["aspirador", "🧹"], ["impressora", "🖨️"], ["calculadora", "🧮"], ["papel", "📄"], ["mouse", "🖱️"], ["teclado", "🎹"], ["livro", "📚"], ["maquita", "🪚"], ["serra", "🪚"], ["furadeira", "🔩"], ["trena", "📏"], ["martelo", "🔨"], ["banheira", "🛁"], ["mantinha", "🧸"], ["primeiros socorros", "🩹"], ["comoda", "🗄️"], ["estante", "📚"], ["computador", "💻"], ["banqueta", "🪑"], ["banheiro", "🚿"], ["cabide", "👔"]];
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function fotoDoItem(nome) {
     const n = norm(nome);
@@ -233,5 +233,5 @@
     for (const [p, e] of EMOJI_ITEM) if (n.includes(p)) return e;
     return EMOJI[cat] || "🎁";
   }
-  window.Fotos = { fotoDoItem, emojiDaCategoria, CREDITOS };
+  window.Fotos = { slug: s => norm(s).replace(/[^a-z0-9]+/g, "-"), fotoDoItem, emojiDaCategoria, CREDITOS };
 })();

@@ -175,3 +175,10 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 30p
 .endereco h2 { font-size: 1.2rem; }
 .endereco .sub { color: var(--muted); margin: 0 0 12px; }
 .endereco address { font-style: normal; background: var(--primary-soft); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; line-height: 1.6; }
+
+/* Atalhos de categoria */
+.cat-nav { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; margin: 4px 0 4px; scrollbar-width: thin; }
+.cat-nav a { flex: 0 0 auto; text-decoration: none; font-size: .88rem; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.cat-nav a span { color: var(--muted); margin-left: 2px; }
+.cat-nav a:hover { border-color: var(--primary); }
+h2.cat { scroll-margin-top: 70px; }

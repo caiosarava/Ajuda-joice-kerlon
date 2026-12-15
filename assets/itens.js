@@ -57,9 +57,12 @@
         : "Nenhum item doado ainda. Seja a primeira pessoa a ajudar!"}</div>`;
       return;
     }
-    let html = "";
-    agrupar(arr).forEach((grupo, cat) => {
-      html += `<h2 class="cat">${esc(cat)}</h2><div class="items">${grupo.map(cartao).join("")}</div>`;
+    const grupos = agrupar(arr);
+    const ancora = cat => "cat-" + Fotos.slug(cat);
+    let html = `<nav class="cat-nav" aria-label="Categorias">${[...grupos.keys()].map(cat =>
+      `<a href="#${ancora(cat)}">${esc(cat)} <span>${grupos.get(cat).length}</span></a>`).join("")}</nav>`;
+    grupos.forEach((grupo, cat) => {
+      html += `<h2 class="cat" id="${ancora(cat)}">${esc(cat)}</h2><div class="items">${grupo.map(cartao).join("")}</div>`;
     });
     lista.innerHTML = html;
   }
