@@ -103,9 +103,11 @@
     el._t = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
-  function linkWhats(texto) {
-    if (!C.whatsapp) return "";
-    return "https://wa.me/" + C.whatsapp.replace(/\D/g, "") + (texto ? "?text=" + encodeURIComponent(texto) : "");
+  function linkWhats(texto, numero) {
+    let n = String(numero || C.whatsapp || "").replace(/\D/g, "");
+    if (!n) return "";
+    if (n.length <= 11) n = "55" + n;
+    return "https://wa.me/" + n + (texto ? "?text=" + encodeURIComponent(texto) : "");
   }
 
   function esc(s) {
@@ -113,25 +115,41 @@
   }
 
   /* ---------- Endereço de entrega ---------- */
-  function enderecoTexto() {
+  function listaEnderecos() {
     const e = C.entrega;
-    if (!e) return "";
-    return `${e.destinatario}\n${e.rua} – ${e.bairro}\n${e.cidade} – CEP ${e.cep}`;
+    return !e ? [] : Array.isArray(e) ? e : [e];
+  }
+  function fone(n) {
+    return String(n || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "")
+      .replace(/^(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
+  }
+  function enderecoTexto(e) {
+    return `${e.destinatario}\n${e.rua} – ${e.bairro}\n${e.cidade}` + (e.cep ? ` – CEP ${e.cep}` : "");
   }
   function montarEndereco(el) {
-    const e = C.entrega;
-    if (!el || !e) return;
+    const lista = listaEnderecos();
+    if (!el || !lista.length) return;
+    const varios = lista.length > 1;
     el.innerHTML = `
       <h2>Quer comprar e mandar entregar?</h2>
-      <p class="sub">Se preferir comprar um item em uma loja ou pela internet, pode enviar direto para:</p>
-      <address>
-        <strong>${esc(e.destinatario)}</strong><br>
-        ${esc(e.rua)} – ${esc(e.bairro)}<br>
-        ${esc(e.cidade)} – CEP ${esc(e.cep)}
-      </address>
-      <p class="sub">Antes de comprar, clique em “Quero doar” no item para reservá-lo e evitar doações repetidas.</p>
-      <button class="btn secondary small" type="button">Copiar endereço</button>`;
-    el.querySelector("button").onclick = () => copiar(enderecoTexto(), "Endereço copiado!");
+      <p class="sub">Se preferir comprar um item em uma loja ou pela internet, pode enviar direto para ${varios ? "um destes endereços" : "este endereço"}:</p>
+      <div class="enderecos">
+        ${lista.map((e, i) => `
+          <div class="end-item">
+            ${e.local ? `<p class="end-local">${esc(e.local)}</p>` : ""}
+            <address>
+              <strong>${esc(e.destinatario)}</strong><br>
+              ${esc(e.rua)} – ${esc(e.bairro)}<br>
+              ${esc(e.cidade)}${e.cep ? ` – CEP ${esc(e.cep)}` : ""}
+            </address>
+            ${e.telefone ? `<p class="end-contato">Entrega ou retirada: ${esc(e.contato || "")} – <a href="${linkWhats("", e.telefone)}" target="_blank" rel="noopener">${esc(fone(e.telefone))}</a></p>` : ""}
+            <button class="btn secondary small" type="button" data-i="${i}">Copiar endereço</button>
+          </div>`).join("")}
+      </div>
+      <p class="sub">Antes de comprar, clique em “Quero doar” no item para reservá-lo e evitar doações repetidas.</p>`;
+    el.querySelectorAll("button[data-i]").forEach(b => {
+      b.onclick = () => copiar(enderecoTexto(lista[+b.dataset.i]), "Endereço copiado!");
+    });
     el.hidden = false;
   }
 

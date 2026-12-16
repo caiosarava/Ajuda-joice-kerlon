@@ -16,14 +16,30 @@ window.CAMPANHA = {
   whatsapp: "5516988341209",
   contatoNome: "Maricelia Santos Silva",
 
-  // Endereço para quem quiser comprar e mandar entregar direto
-  entrega: {
-    destinatario: "Joice Silva Jordão",
-    rua: "Avenida Papa Paulo VI, 1051",
-    bairro: "Cruzeiro do Sul",
-    cidade: "São Carlos/SP",
-    cep: "13572-140"
-  },
+  // Endereços para quem quiser comprar e mandar entregar direto.
+  // "contato" aparece como telefone para combinar entrega/retirada. "cep" pode ficar vazio.
+  entrega: [
+    {
+      local: "Casa da Maricelia (mãe da Joice)",
+      destinatario: "Joice Silva Jordão",
+      rua: "Avenida Papa Paulo VI, 1051",
+      bairro: "Cruzeiro do Sul",
+      cidade: "São Carlos/SP",
+      cep: "13572-140",
+      contato: "Maricelia",
+      telefone: "16988341209"
+    },
+    {
+      local: "Casa da Geisa (irmã da Joice)",
+      destinatario: "Joice Silva Jordão",
+      rua: "Rua Bernardino Fernandes Nunes, 1387",
+      bairro: "Cidade Jardim",
+      cidade: "São Carlos/SP",
+      cep: "",
+      contato: "Geisa",
+      telefone: "16993583391"
+    }
+  ],
 
   // Meta em dinheiro. O valor arrecadado é atualizado na aba "Config" da planilha.
   meta: 100000,
