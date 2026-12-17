@@ -146,6 +146,8 @@
             <button class="btn secondary small" type="button" data-i="${i}">Copiar endereço</button>
           </div>`).join("")}
       </div>
+      ${(C.retirada || []).length ? `<p class="end-contato">Também é possível combinar a retirada com ${C.retirada.map(r =>
+        `${esc(r.nome)} – <a href="${linkWhats("", r.telefone)}" target="_blank" rel="noopener">${esc(fone(r.telefone))}</a>`).join(", ")}.</p>` : ""}
       <p class="sub">Antes de comprar, clique em “Quero doar” no item para reservá-lo e evitar doações repetidas.</p>`;
     el.querySelectorAll("button[data-i]").forEach(b => {
       b.onclick = () => copiar(enderecoTexto(lista[+b.dataset.i]), "Endereço copiado!");

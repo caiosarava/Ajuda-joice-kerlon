@@ -41,6 +41,11 @@ window.CAMPANHA = {
     }
   ],
 
+  // Outros contatos para combinar a retirada de doações (sem endereço próprio)
+  retirada: [
+    { nome: "Lindamira (avó do Kerlon)", telefone: "16992159673" }
+  ],
+
   // Meta em dinheiro. O valor arrecadado é atualizado na aba "Config" da planilha.
   meta: 100000,
 
